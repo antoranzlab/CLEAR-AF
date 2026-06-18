@@ -1,12 +1,14 @@
-# CLEAR-AF
+<div align="center">
+  <img src="docs/clearaf_logo.jpeg" alt="CLEAR-AF logo" width="420">
 
-**C**oordinate-transformed **L**ocal **E**stimation and **A**daptive **R**emoval of **A**uto**F**luorescence.
+  # CLEAR-AF
 
-A Python package for adaptive, per-pixel autofluorescence subtraction in cyclic multiplexed immunofluorescence (cMIF).
+  **C**oordinate-transformed **L**ocal **E**stimation and **A**daptive **R**emoval of **A**uto**F**luorescence.
 
+  A Python package for adaptive, per-pixel autofluorescence subtraction in cyclic multiplexed immunofluorescence (cMIF).
+</div>
 
 ![CLEAR-AF overview](docs/clearaf_overview.png)
-
 
 ## How it works
 
