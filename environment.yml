@@ -1,0 +1,28 @@
+# Conda environment for developing / running CLEAR-AF.
+#
+#   conda env create -f environment.yml
+#   conda activate clearaf
+#   pip install -e ".[dev]"     # install the package itself in editable mode
+#
+# Keep the runtime packages here in sync with [project].dependencies in
+# pyproject.toml. conda is used only to create the environment; the package
+# metadata (pyproject.toml) remains the single source of truth for what gets
+# installed when someone does `pip install clearaf`.
+name: clearaf
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.9
+  # --- runtime ---
+  - numpy
+  - scipy
+  - scikit-learn
+  - scikit-image
+  - pandas
+  - tifffile
+  - fastdtw
+  # --- build & test tooling ---
+  - pip
+  - build
+  - twine
+  - pytest

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clearaf"   #  check availability on pypi.org before publishing.
+version = "0.0.1"
+authors = [
+  { name = "Alexandre Arnould", email = "alexandre.arnould@kuleuven.be" },
+  # add co-authors here if you want, same format:
+  { name = "Corresponding Author", email = "asier.antoranzmartinez@kuleuven.be" },
+]
+description = "CLEAR-AF: coordinate-transformed local estimation and adaptive removal of autofluorescence for cyclic multiplexed immunofluorescence (cMIF)."
+readme = "README.md"
+requires-python = ">=3.9"
+keywords = [
+  "autofluorescence",
+  "spatial-proteomics",
+  "multiplexed-imaging",
+  "cMIF",
+  "immunofluorescence",
+  "image-processing",
+]
+license-files = ["LICEN[CS]E*"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Science/Research",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "scikit-image",
+  "pandas",
+  "tifffile",
+  "fastdtw",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build",
+  "twine",
+  "pytest",
+]
+
+[project.urls]
+Homepage = "https://github.com/TCWO/CLEAR-AF"        # update to your private repo URL
+Issues = "https://github.com/TCWO/CLEAR-AF/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clearaf"]
