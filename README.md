@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/clearaf_logo.jpeg" alt="CLEAR-AF logo" width="420">
+  <img src="docs/clearaf_logo.png" alt="CLEAR-AF logo" width="420">
 
   # CLEAR-AF
 
