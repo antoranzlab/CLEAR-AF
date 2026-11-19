@@ -35,7 +35,7 @@ as `TS = MS − AF′`.
 Install the latest version directly from GitHub:
 
 ```bash
-pip install "git+https://github.com/augpath/CLEAR-AF.git"
+pip install "git+https://github.com/antoranzlab/CLEAR-AF.git"
 ```
 
 Once published to PyPI:
@@ -49,7 +49,7 @@ pip install clearaf
 To work on the package itself, clone the repository and install it in editable mode:
 
 ```bash
-git clone https://github.com/augpath/CLEAR-AF.git
+git clone https://github.com/antoranzlab/CLEAR-AF.git
 cd CLEAR-AF
 pip install -e ".[dev]"
 ```
