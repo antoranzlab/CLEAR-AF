@@ -46,6 +46,9 @@ dev = [
   "pytest",
 ]
 
+[project.scripts]
+clearaf = "clearaf.cli:main"
+
 [project.urls]
 Homepage = "https://github.com/antoranzlab/CLEAR-AF"
 Issues = "https://github.com/antoranzlab/CLEAR-AF/issues"
