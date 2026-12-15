@@ -1,0 +1,59 @@
+# Build the clearaf package and publish it to PyPI.
+#
+# Runs only when a version tag is pushed, e.g.:
+#   git tag v0.1.0 && git push origin v0.1.0
+# Uses PyPI Trusted Publishing, so no API token is stored in the repository.
+# The publisher must be registered once on pypi.org with:
+#   owner: antoranzlab, repository: CLEAR-AF, workflow: pypi.yml, environment: pypi
+
+name: PyPI package
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build and check the package
+        run: |
+          pip install build twine
+          python -m build
+          twine check --strict dist/*
+
+      - name: Test the built package
+        run: |
+          pip install pytest dist/*.whl
+          pytest tests
+
+      - name: Check that the tag matches the package version
+        run: test "$GITHUB_REF_NAME" = "v$(python -c 'import clearaf; print(clearaf.__version__)')"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@release/v1

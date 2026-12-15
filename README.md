@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/clearaf_logo.png" alt="CLEAR-AF logo" width="420">
+  <img src="https://raw.githubusercontent.com/antoranzlab/CLEAR-AF/main/docs/clearaf_logo.png" alt="CLEAR-AF logo" width="420">
 
   # CLEAR-AF
 
@@ -8,7 +8,7 @@
   A Python package for adaptive, per-pixel autofluorescence subtraction in cyclic multiplexed immunofluorescence (cMIF).
 </div>
 
-![CLEAR-AF overview](docs/clearaf_overview.png)
+![CLEAR-AF overview](https://raw.githubusercontent.com/antoranzlab/CLEAR-AF/main/docs/clearaf_overview.png)
 
 ## How it works
 
@@ -32,16 +32,16 @@ as `TS = MS − AF′`.
 
 ## Installation
 
-Install the latest version directly from GitHub:
-
-```bash
-pip install "git+https://github.com/antoranzlab/CLEAR-AF.git"
-```
-
-Once published to PyPI:
+Install the latest release from PyPI:
 
 ```bash
 pip install clearaf
+```
+
+Or install the development version directly from GitHub:
+
+```bash
+pip install "git+https://github.com/antoranzlab/CLEAR-AF.git"
 ```
 
 Or use the Docker image, which needs no Python installation (see [Docker](#docker)):
@@ -105,7 +105,7 @@ autofluorescence_subtraction(
 )
 ```
 
-See [`examples/run_clearaf.py`](examples/run_clearaf.py) for a runnable script.
+See [`examples/run_clearaf.py`](https://github.com/antoranzlab/CLEAR-AF/blob/main/examples/run_clearaf.py) for a runnable script.
 
 ### Docker
 
@@ -148,12 +148,13 @@ docker build -t clearaf .
 
 If you use CLEAR-AF, please cite the preprint:
 
-> CLEAR-AF: Coordinate-transformed Local Estimation and Adaptive Removal of
-> Autofluorescence. *bioRxiv* (2025).
-> https://www.biorxiv.org/content/10.1101/2025.11.22.689928v1
+> Arnould, A., De Moor, B., De Smet, F., Bosisio, F. M., & Antoranz, A. (2025).
+> CLEAR-AF: Improved Autofluorescence Subtraction for Multiplexed Tissue Imaging
+> via Polar Transformation and Gaussian Mixture Models. *bioRxiv*.
+> https://doi.org/10.1101/2025.11.22.689928
 
-<!-- TODO: replace with the full author list / final reference and add a CITATION.cff -->
+<!-- TODO: replace with the final reference once published and add a CITATION.cff -->
 
 ## License
 
-This project is licensed under the KU Leuven License — see [LICENCE.txt](LICENCE.txt) for details.
+This project is licensed under the KU Leuven License — see [LICENCE.txt](https://github.com/antoranzlab/CLEAR-AF/blob/main/LICENCE.txt) for details.
