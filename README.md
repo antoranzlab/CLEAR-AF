@@ -44,6 +44,12 @@ Once published to PyPI:
 pip install clearaf
 ```
 
+Or use the Docker image, which needs no Python installation (see [Docker](#docker)):
+
+```bash
+docker pull ghcr.io/antoranzlab/clear-af:latest
+```
+
 ### Development
 
 To work on the package itself, clone the repository and install it in editable mode:
@@ -57,7 +63,21 @@ pip install -e ".[dev]"
 ## Quickstart
 
 The two reference medoids are bundled with the package, so you don't need to
-supply them — just point CLEAR-AF at your MS and AF images:
+supply them — just point CLEAR-AF at your MS and AF images.
+
+### Command line
+
+Installing the package also installs a `clearaf` command:
+
+```bash
+clearaf --ms path/to/MS.tiff --af path/to/AF.tiff \
+        --out-ts path/to/output_TS.tiff --out-qc path/to/output_QC.tiff
+```
+
+Add `--medoids path/to/custom_medoids.csv` to use your own medoids, and run
+`clearaf --help` for all options.
+
+### Python
 
 ```python
 from clearaf import autofluorescence_subtraction
@@ -86,6 +106,25 @@ autofluorescence_subtraction(
 ```
 
 See [`examples/run_clearaf.py`](examples/run_clearaf.py) for a runnable script.
+
+### Docker
+
+The image runs the `clearaf` command. Mount the folder with your images at
+`/data` and use paths relative to that folder:
+
+```bash
+docker run -v "$PWD":/data ghcr.io/antoranzlab/clear-af \
+    --ms MS.tiff --af AF.tiff --out-ts output/TS.tiff --out-qc output/QC.tiff
+```
+
+On Linux, add `--rm -u "$(id -u):$(id -g)"` after `docker run` to clean up the
+container afterwards and own the output files yourself.
+
+To build the image yourself from a clone of this repository:
+
+```bash
+docker build -t clearaf .
+```
 
 ## API
 

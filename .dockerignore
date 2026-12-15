@@ -1,0 +1,12 @@
+.git
+.github
+docs
+examples
+tests
+**/__pycache__
+**/*.pyc
+*.egg-info
+build
+dist
+*.tif
+*.tiff
