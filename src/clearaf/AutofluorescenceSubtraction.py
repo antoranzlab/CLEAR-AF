@@ -80,13 +80,15 @@ def autofluorescence_subtraction(input_path_MS, input_path_AF, output_path_TS, o
     print(f"### output path TS: {output_path_TS} ###")
     print(f"### output path QC: {output_path_QC} ###")
 
-    if not os.path.exists(os.path.dirname(output_path_TS)):
-        print(f"### creating folder: {os.path.dirname(output_path_TS)} ###")
-        os.makedirs(os.path.dirname(output_path_TS), exist_ok=True)
+    output_dir_TS = os.path.dirname(output_path_TS)
+    if output_dir_TS and not os.path.exists(output_dir_TS):
+        print(f"### creating folder: {output_dir_TS} ###")
+        os.makedirs(output_dir_TS, exist_ok=True)
 
-    if not os.path.exists(os.path.dirname(output_path_QC)):
-        print(f"### creating folder: {os.path.dirname(output_path_QC)} ###")
-        os.makedirs(os.path.dirname(output_path_QC), exist_ok=True)
+    output_dir_QC = os.path.dirname(output_path_QC)
+    if output_dir_QC and not os.path.exists(output_dir_QC):
+        print(f"### creating folder: {output_dir_QC} ###")
+        os.makedirs(output_dir_QC, exist_ok=True)
         
     tmp_ms = tifffile.imread(input_path_MS)
     tmp_af = tifffile.imread(input_path_AF)
